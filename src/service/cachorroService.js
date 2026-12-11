@@ -3,8 +3,6 @@ const RepositoryCachorro = require('../repository/cachorro')
 const repo = new RepositoryCachorro();
 
 class servicoCachorro {
-    PegarTodos(req, res) {
-    }
 
     Consultar(nome) {
        return repo.Consultar(nome)
@@ -14,8 +12,8 @@ class servicoCachorro {
        return repo.Adicionar(nome,raca)
     }
 
-    Altera(req, res) {
-        
+    Atualizar(id,nome,raca ) {
+        return repo.Atualizar(id,nome,raca)
     }
 
     Deleta(req, res) {

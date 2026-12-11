@@ -3,10 +3,6 @@ const serviceCachorro = require('../service/cachorroService')
 const service = new serviceCachorro()
 
 class ControleCachorro {
-    ConsultarTodos(req, res) {
-    
-    }
-
     Consultar(req, res) {
         try {
             const {nome} = req.params
@@ -36,8 +32,20 @@ class ControleCachorro {
         };
     }
 
-    Altera(req, res) {
-        
+    Atualizar(req, res) {
+        try {
+            const id = req.body.id
+            const {nome,raca} = req.body
+            if (id) { 
+                const resultado = service.Atualizar(Number(id),nome,raca)
+                res.status(200).json({mensagem: resultado})
+            }
+            
+
+           
+        } catch (error){
+            res.status(500).json({mensagem: `Não foi possivel atualizar: ${error.message}`})
+        }
     }
 
     Deleta(req, res) {

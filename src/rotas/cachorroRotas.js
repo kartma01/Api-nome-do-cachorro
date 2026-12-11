@@ -7,6 +7,7 @@ const rota = express.Router();
 
 rota.post('/cadastro', controle.Adicionar)
 rota.get('/consulta/:nome', controle.Consultar)
+rota.post('/atualizar', controle.Atualizar)
 
 
 module.exports = rota;
