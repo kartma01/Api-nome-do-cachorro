@@ -1,7 +1,7 @@
 //IMPORTANDO O EXPRESS 
 const express = require('express');
 //IMPORTANDO A NOSSA ROTA DE NOME PARA O CACHORRO
-const rota = require('./src/routes/cachorroRotas');
+const rota = require('./src/rotas/cachorroRotas.js');
 
 //CRIANDO O APP DA EXPRESS
 const app = express();
@@ -14,5 +14,5 @@ app.use(rota);
 
 //CRIANDO NOSSO SERVIDOR
 app.listen(port,() => {
-    console.log(`sERVIDOR RODANDO NA PORTA ${port}`)
+    console.log(`SERVIDOR RODANDO NA PORTA ${port}`)
 })
