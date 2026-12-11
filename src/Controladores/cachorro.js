@@ -3,11 +3,20 @@ const serviceCachorro = require('../service/cachorroService')
 const service = new serviceCachorro()
 
 class ControleCachorro {
- PegarTodos(req, res) {
+    ConsultarTodos(req, res) {
+    
     }
 
-    Consulta(req, res) {
-       
+    Consultar(req, res) {
+        try {
+            const {nome} = req.params
+
+            const resultado = service.Consultar(nome)
+
+        res.status(201).json(resultado)
+        } catch (error){
+            res.status(500).json({mensagem: `Não foi possível Achar: ${error.message}`})
+        }
     }
 
     Adicionar(req, res) {

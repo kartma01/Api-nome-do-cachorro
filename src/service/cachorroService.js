@@ -6,12 +6,12 @@ class servicoCachorro {
     PegarTodos(req, res) {
     }
 
-    PegarUm(req, res) {
-       
+    Consultar(nome) {
+       return repo.Consultar(nome)
     }
 
     Adicionar(nome, raca) {
-       return repo.Adicionar
+       return repo.Adicionar(nome,raca)
     }
 
     Altera(req, res) {

@@ -6,6 +6,7 @@ const controle = new ControladoCachorro
 const rota = express.Router();
 
 rota.post('/cadastro', controle.Adicionar)
+rota.get('/consulta/:nome', controle.Consultar)
 
 
 module.exports = rota;
