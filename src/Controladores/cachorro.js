@@ -9,7 +9,7 @@ class ControleCachorro {
 
             const resultado = service.Consultar(nome)
 
-        res.status(201).json(resultado)
+        res.status(200).json(resultado)
         } catch (error){
             res.status(500).json({mensagem: `Não foi possível Achar: ${error.message}`})
         }
@@ -28,7 +28,7 @@ class ControleCachorro {
             res.status(201).json({mensagem: `O cachorro ${nome}, da raça ${raca}, foi cadastrado com sucesso!`
       });
         } catch (error){
-            res.status(500).json({mensagem : `Não foi possível cadastrar: ${error.message}`})
+            res.status(400).json({mensagem : `Não foi possível cadastrar: ${error.message}`})
         };
     }
 
@@ -38,8 +38,8 @@ class ControleCachorro {
             const {nome,raca} = req.body
             if (id) { 
                 const resultado = service.Atualizar(Number(id),nome,raca)
-                res.status(200).json({mensagem: resultado})
-            }else {res.status(200).json({mensagem: "FALTA DE IDS"})}
+                res.status(404).json({mensagem: resultado})
+            }else {res.status(400).json({mensagem: "FALTA DE IDS"})}
            
         } catch (error){
             res.status(500).json({mensagem: `Não foi possivel atualizar: ${error.message}`})
