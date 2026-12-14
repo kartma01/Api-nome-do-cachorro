@@ -39,9 +39,7 @@ class ControleCachorro {
             if (id) { 
                 const resultado = service.Atualizar(Number(id),nome,raca)
                 res.status(200).json({mensagem: resultado})
-            }
-            
-
+            }else {res.status(200).json({mensagem: "FALTA DE IDS"})}
            
         } catch (error){
             res.status(500).json({mensagem: `Não foi possivel atualizar: ${error.message}`})
@@ -49,7 +47,14 @@ class ControleCachorro {
     }
 
     Deleta(req, res) {
-        
+        try {
+            const {id} = req.params
+            const deleta = service.Deleta(id)
+
+            res.status(200).json({mensagem: `${deleta}`})
+        } catch (error){
+            res.status(500).json({mensagem: `Não foi possivel Deleta: ${error.message}`})
+        }
     }
 
 }

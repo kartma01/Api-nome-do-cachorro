@@ -48,6 +48,17 @@ class RepositoryCachorro {
 
   }
 
+  Deleta(index){
+    for (let i = 0; banco.length > i; i++){
+        if (banco[i].id == index){
+            banco.splice(i,1)
+            return "Cachorro excluido com sucesso"
+        }
+    }
+
+    return "Não foi encontrado nenhum cachorro com esse ID"
+  }
+
 
 }
 

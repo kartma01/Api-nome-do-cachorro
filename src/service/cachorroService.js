@@ -16,8 +16,8 @@ class servicoCachorro {
         return repo.Atualizar(id,nome,raca)
     }
 
-    Deleta(req, res) {
-        
+    Deleta(id) {
+        return (repo.Deleta(id))
     }
 
 }
