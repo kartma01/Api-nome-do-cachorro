@@ -3,6 +3,12 @@ const serviceCachorro = require('../service/cachorroService')
 const service = new serviceCachorro()
 
 class ControleCachorro {
+
+    ConsultarTodos  (req,res){
+        const resultado = service.ConsultarTodos()
+        res.status(200).json(resultado)
+    }
+
     Consultar(req, res) {
         try {
             const {nome} = req.params

@@ -3,6 +3,10 @@ const RepositoryCachorro = require('../repository/cachorro')
 const repo = new RepositoryCachorro();
 
 class servicoCachorro {
+    
+    ConsultarTodos(){
+        return repo.ConsultarTodos()
+    }
 
     Consultar(nome) {
        return repo.Consultar(nome)

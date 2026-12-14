@@ -12,6 +12,10 @@ class RepositoryCachorro {
         return novoCachorro
   }
 
+  ConsultarTodos(){
+    return banco
+  }
+
   Consultar(nome){
     const repetidos = []
     for (let i = 0; i < banco.length; i++){
